@@ -35,9 +35,16 @@ The source was Google's BF16 release at revision `7b3cfd24a9016d61812993108993b2
 | Missing-document identification | 34 | 21 | 20 |
 | Document mark classification (cropped images) | 27 | 20 | 22 |
 | Length-of-stay rule checks | 16 | 12 | 9 |
-| **Total** | **409** | **282** | **278** |
+| Initial evaluation subtotal | 409 | 282 | 278 |
+| MedQA-USMLE (full four-option test split) | 1,273 | 965 | 952 |
+| Missing-document identification (synthetic) | 40 | 39 | 38 |
+| Inpatient nights from dates (synthetic) | 40 | 40 | 40 |
+| Invoice total verification (synthetic) | 40 | 23 | 27 |
+| **Overall** | 1,802 | 1,349 | 1,335 |
 
-Both builds ran the same inputs at temperature zero, seed 42, with thinking disabled and two concurrent clients. PubMedQA used 100 seeded official test questions. MedMCQA used 200 validation questions. VQA-RAD used distinct test images. PM-JAY included generated rule checks for four packages and annotated regions of synthetic document edits. The benchmark scores exact response labels. NVFP4 recovered 11 answers and lost 15 relative to BF16. The observed difference was −0.98 percentage points with a paired, stratified bootstrap 95% interval of −3.42 to +1.47 points.
+Both builds ran the same inputs at temperature zero, seed 42, with thinking disabled and two concurrent clients. PubMedQA used 100 seeded official test questions. MedMCQA used 200 validation questions. VQA-RAD used distinct test images. PM-JAY included generated rule checks for four packages and annotated regions of synthetic document edits. The benchmark scores exact response labels. On the initial 409 cases, NVFP4 recovered 11 answers and lost 15 relative to BF16. The observed difference was −0.98 percentage points with a paired, stratified bootstrap 95% interval of −3.42 to +1.47 points.
+
+The extension added all 1,273 questions from the four-option MedQA-USMLE test file and 120 generated administrative cases. The 40 checklists included 20 complete submissions, the 40 duration cases required exact date subtraction, and the 40 invoices included 20 incorrect totals. Both models saw the same prompts and returned short labels or integers. The combined score weights each case equally, so medical exam questions account for most of it. Across 1,802 cases, NVFP4 gained 46 correct answers and lost 60 relative to BF16. [Pinned MedQA source](https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options/tree/0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18)
 
 Median PubMedQA request latency was 0.512 seconds for BF16 and 0.250 seconds for NVFP4. VQA-RAD medians were 2.343 and 2.114 seconds. These timings cover short responses at the tested concurrency. Both models falsely flagged all eight complete checklists as missing paperwork. Clinical safety, end-to-end claim decisions and accuracy on full patient records require separate evaluation. [Aggregate benchmark](benchmarks.json)
 

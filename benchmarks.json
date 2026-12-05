@@ -94,5 +94,75 @@
       "paired": "dc147144bc6be46c5772a0d89b9342f6b7281acfa7e2c3cfee3152f85cd9ecbd",
       "pmj-eval": "1a2582023e839a3265227675a151c5a71abab56ce7187e010142ca81b359284a"
     }
+  },
+  "expanded_evaluation": {
+    "MedQA-USMLE": {
+      "cases": 1273,
+      "bf16": 965,
+      "nvfp4": 952,
+      "nvfp4_wins": 31,
+      "nvfp4_losses": 44,
+      "delta_pp": -1.02
+    },
+    "Synthetic stay duration": {
+      "cases": 40,
+      "bf16": 40,
+      "nvfp4": 40,
+      "nvfp4_wins": 0,
+      "nvfp4_losses": 0,
+      "delta_pp": 0.0
+    },
+    "Synthetic checklist": {
+      "cases": 40,
+      "bf16": 39,
+      "nvfp4": 38,
+      "nvfp4_wins": 0,
+      "nvfp4_losses": 1,
+      "delta_pp": -2.5
+    },
+    "Synthetic invoice check": {
+      "cases": 40,
+      "bf16": 23,
+      "nvfp4": 27,
+      "nvfp4_wins": 4,
+      "nvfp4_losses": 0,
+      "delta_pp": 10.0
+    },
+    "synthetic_claims": {
+      "cases": 120,
+      "bf16": 102,
+      "nvfp4": 105,
+      "nvfp4_wins": 4,
+      "nvfp4_losses": 1,
+      "delta_pp": 2.5
+    },
+    "new_cases": {
+      "cases": 1393,
+      "bf16": 1067,
+      "nvfp4": 1057,
+      "nvfp4_wins": 35,
+      "nvfp4_losses": 45,
+      "delta_pp": -0.72
+    },
+    "all_cases": {
+      "cases": 1802,
+      "bf16": 1349,
+      "nvfp4": 1335,
+      "nvfp4_wins": 46,
+      "nvfp4_losses": 60,
+      "delta_pp": -0.78
+    },
+    "manifest_sha256": {
+      "medqa-extension": "3c6f6a1af0203ee9774d1ed6a1f2d8e7809c1777fd4a6cd8d83b9dd1b4744c0d",
+      "claims-extension": "84f31fdd8fdb32bf60f3edff9c69623bf8ff0ac23b1270fb952e8b3ef400d56d"
+    },
+    "source": {
+      "dataset": "GBaker/MedQA-USMLE-4-options",
+      "revision": "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
+      "file": "phrases_no_exclude_test.jsonl",
+      "rows": 1273,
+      "source_sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb"
+    },
+    "protocol": "Same-node sequential matched runs. Both checkpoint roots validated. Temperature 0, seed 42, thinking disabled, maximum 40 output tokens, two concurrent clients. Exact normalized label scoring. The synthetic set uses seed 6019 and is separate from the earlier 77 PM-JAY-derived cases."
   }
 }

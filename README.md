@@ -1,6 +1,6 @@
 # MedGemma 2 NVFP4 on NVIDIA GB10 with vLLM
 
-Serve the expert-only NVFP4 conversion of Google's instruction-tuned MedGemma 2 26B-A4B. The launcher exposes an OpenAI-compatible API on loopback. It accepts a local ModelOpt checkpoint directory or a Hugging Face model ID.
+Serve the expert-only NVFP4 conversion of Google's instruction-tuned MedGemma 2 26B-A4B. The launcher exposes an OpenAI-compatible API on loopback. It accepts a local ModelOpt checkpoint directory or a Hugging Face model ID. [Download the NVFP4 weights](https://huggingface.co/biltiqai/medgemma-2-26B-A4B-it-NVFP4)
 
 ## Run
 
@@ -9,7 +9,7 @@ The tested Linux aarch64 environment used an NVIDIA GB10, driver 580.178.04, CUD
 ```bash
 export VLLM_API_KEY="$(openssl rand -hex 32)"
 # Set this to your downloaded checkpoint directory for an offline launch.
-export MODEL_PATH=/path/to/medgemma-2-26B-A4B-it-NVFP4
+# export MODEL_PATH=/path/to/medgemma-2-26B-A4B-it-NVFP4
 ./serve.sh
 ```
 

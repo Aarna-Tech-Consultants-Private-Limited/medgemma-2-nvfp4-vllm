@@ -1,0 +1,98 @@
+{
+  "PubMedQA": {
+    "cases": 100,
+    "bf16": 67,
+    "nvfp4": 67,
+    "nvfp4_wins": 2,
+    "nvfp4_losses": 2,
+    "delta_pp": 0.0,
+    "median_request_sec": {
+      "bf16": 0.512,
+      "nvfp4": 0.25
+    }
+  },
+  "MedMCQA": {
+    "cases": 200,
+    "bf16": 137,
+    "nvfp4": 135,
+    "nvfp4_wins": 5,
+    "nvfp4_losses": 7,
+    "delta_pp": -1.0
+  },
+  "VQA-RAD": {
+    "cases": 32,
+    "bf16": 25,
+    "nvfp4": 25,
+    "nvfp4_wins": 2,
+    "nvfp4_losses": 2,
+    "delta_pp": 0.0,
+    "median_request_sec": {
+      "bf16": 2.343,
+      "nvfp4": 2.114
+    }
+  },
+  "documents": {
+    "cases": 34,
+    "bf16": 21,
+    "nvfp4": 20,
+    "nvfp4_wins": 0,
+    "nvfp4_losses": 1,
+    "delta_pp": -2.94
+  },
+  "crop": {
+    "cases": 27,
+    "bf16": 20,
+    "nvfp4": 22,
+    "nvfp4_wins": 2,
+    "nvfp4_losses": 0,
+    "delta_pp": 7.41
+  },
+  "stay": {
+    "cases": 16,
+    "bf16": 12,
+    "nvfp4": 9,
+    "nvfp4_wins": 0,
+    "nvfp4_losses": 3,
+    "delta_pp": -18.75
+  },
+  "PM-JAY": {
+    "cases": 77,
+    "bf16": 53,
+    "nvfp4": 51,
+    "nvfp4_wins": 2,
+    "nvfp4_losses": 4,
+    "delta_pp": -2.6,
+    "bf16_false_missing_on_8_complete": 8,
+    "nvfp4_false_missing_on_8_complete": 8
+  },
+  "public": {
+    "cases": 332,
+    "bf16": 229,
+    "nvfp4": 227,
+    "nvfp4_wins": 9,
+    "nvfp4_losses": 11,
+    "delta_pp": -0.6
+  },
+  "overall": {
+    "cases": 409,
+    "bf16": 282,
+    "nvfp4": 278,
+    "nvfp4_wins": 11,
+    "nvfp4_losses": 15,
+    "delta_pp": -0.98,
+    "paired_stratified_bootstrap_95_pp": [
+      -3.42,
+      1.47
+    ]
+  },
+  "provenance": {
+    "bf16": "google/medgemma-2-26B-A4B-it",
+    "revision": "7b3cfd24a9016d61812993108993b225c840f38e",
+    "nvfp4": "Expert-only NVFP4, FP8 KV cast. NVIDIA Model Optimizer d63def425b15f7f2a158617acf74a6b030bbc066, calibrated on 512 CNN/DailyMail training articles at up to 512 tokens each.",
+    "node": "NVIDIA GB10",
+    "suite_manifests": {
+      "paired": "dc147144bc6be46c5772a0d89b9342f6b7281acfa7e2c3cfee3152f85cd9ecbd",
+      "pmj-eval": "1a2582023e839a3265227675a151c5a71abab56ce7187e010142ca81b359284a"
+    }
+  }
+}

@@ -32,9 +32,9 @@ The source was Google's BF16 release at revision `7b3cfd24a9016d61812993108993b2
 | PubMedQA | 100 | 67 | 67 |
 | MedMCQA | 200 | 137 | 135 |
 | VQA-RAD yes/no | 32 | 25 | 25 |
-| PM-JAY document checklist | 34 | 21 | 20 |
-| PM-JAY document mark crops | 27 | 20 | 22 |
-| PM-JAY length of stay | 16 | 12 | 9 |
+| Missing-document identification | 34 | 21 | 20 |
+| Document mark classification (cropped images) | 27 | 20 | 22 |
+| Length-of-stay rule checks | 16 | 12 | 9 |
 | **Total** | **409** | **282** | **278** |
 
 Both builds ran the same inputs at temperature zero, seed 42, with thinking disabled and two concurrent clients. PubMedQA used 100 seeded official test questions. MedMCQA used 200 validation questions. VQA-RAD used distinct test images. PM-JAY included generated rule checks for four packages and annotated regions of synthetic document edits. The benchmark scores exact response labels. NVFP4 recovered 11 answers and lost 15 relative to BF16. The observed difference was −0.98 percentage points with a paired, stratified bootstrap 95% interval of −3.42 to +1.47 points.

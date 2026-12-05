@@ -48,6 +48,22 @@ The extension added all 1,273 questions from the four-option MedQA-USMLE test fi
 
 Median PubMedQA request latency was 0.512 seconds for BF16 and 0.250 seconds for NVFP4. VQA-RAD medians were 2.343 and 2.114 seconds. These timings cover short responses at the tested concurrency. Both models falsely flagged all eight complete checklists as missing paperwork. Clinical safety, end-to-end claim decisions and accuracy on full patient records require separate evaluation. [Aggregate benchmark](benchmarks.json)
 
+## Live radiology API evaluation
+
+Each endpoint received 166 matched prompts, with one request in flight per model. The 154 label-scored tasks used the same inputs on both endpoints. Twelve additional reports were used to draft impressions. All 24 drafts returned text; their clinical accuracy has not been graded.
+
+| Task | Cases | BF16 correct | NVFP4 correct | Median seconds, BF16 / NVFP4 |
+|---|---:|---:|---:|---:|
+| Reported finding | 80 | 80 | 80 | 0.91 / 0.71 |
+| Effusion laterality | 24 | 24 | 24 | 0.99 / 0.63 |
+| DICOM modality | 10 | 8 | 8 | 2.70 / 2.65 |
+| Mammogram projection | 40 | 27 | 26 | 3.40 / 3.18 |
+| Impression drafting | 12 | Ungraded | Ungraded | 2.23 / 1.70 |
+
+The report tests asked whether a documented finding was present and which side had a pleural effusion. The presence task used normal-indexed reports for its negative examples. The modality test used 10 distinct rendered DICOM images from public software fixtures. The projection task used 40 mammograms from different participants, balanced between CC and MLO. Both builds mislabeled 13 of 20 CC views as MLO. These tasks assess report extraction and imaging characteristics; disease detection and full-study interpretation require separate evaluation.
+
+Latency includes the network and production proxies. Four of the 332 responses were cache hits. Only rendered pixels were sent for image prompts. [Aggregate results](public-api-radiology.json) · [Indiana University reports](https://github.com/mlmed/torchxrayvision/blob/17726dd8f5e756eec3e5ae958281a289b05b1dae/torchxrayvision/data/NLMCXR_reports.tgz) · [Chinese Mammography Database](https://doi.org/10.7937/TCIA.EQDE-4B16)
+
 ## Sources
 
 [Official Google checkpoint](https://huggingface.co/google/medgemma-2-26B-A4B-it/tree/7b3cfd24a9016d61812993108993b225c840f38e) · [Google model terms](https://developers.google.com/health-ai-developer-foundations/terms) · [Model Optimizer recipes](https://github.com/NVIDIA/Model-Optimizer/blob/d63def425b15f7f2a158617acf74a6b030bbc066/modelopt_recipes/ptq.md) · [Upstream vLLM](https://github.com/vllm-project/vllm)

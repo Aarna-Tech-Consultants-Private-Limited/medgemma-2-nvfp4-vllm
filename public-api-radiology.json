@@ -1,0 +1,100 @@
+{
+  "Reported finding": {
+    "paired_cases": 80,
+    "bf16": {
+      "completed": 80,
+      "median_http_seconds": 0.913,
+      "correct": 80
+    },
+    "nvfp4": {
+      "completed": 80,
+      "median_http_seconds": 0.714,
+      "correct": 80
+    },
+    "nvfp4_wins": 0,
+    "nvfp4_losses": 0
+  },
+  "Effusion laterality": {
+    "paired_cases": 24,
+    "bf16": {
+      "completed": 24,
+      "median_http_seconds": 0.992,
+      "correct": 24
+    },
+    "nvfp4": {
+      "completed": 24,
+      "median_http_seconds": 0.634,
+      "correct": 24
+    },
+    "nvfp4_wins": 0,
+    "nvfp4_losses": 0
+  },
+  "DICOM modality": {
+    "paired_cases": 10,
+    "bf16": {
+      "completed": 10,
+      "median_http_seconds": 2.697,
+      "correct": 8
+    },
+    "nvfp4": {
+      "completed": 10,
+      "median_http_seconds": 2.647,
+      "correct": 8
+    },
+    "nvfp4_wins": 0,
+    "nvfp4_losses": 0
+  },
+  "Impression drafting": {
+    "paired_cases": 12,
+    "bf16": {
+      "completed": 12,
+      "median_http_seconds": 2.234
+    },
+    "nvfp4": {
+      "completed": 12,
+      "median_http_seconds": 1.7
+    }
+  },
+  "sources": {
+    "reports": "NIH Open-i Indiana University collection, XML packaged by mlmed/torchxrayvision at 17726dd8f5e756eec3e5ae958281a289b05b1dae",
+    "images": "pydicom 3.0.2 examples and ImagingDataCommons/highdicom at db478988c2d453251e3aceb7652392fcf9f7e32d",
+    "inputs_sha256": "057d81ffa79846eed2eb36784ad1725dd88e4a1b38227dc0c08360b85739b020",
+    "mammography": "Chinese Mammography Database (CMMD), CC BY 4.0, https://doi.org/10.7937/TCIA.EQDE-4B16, accessed through NCI Imaging Data Commons.",
+    "mammography_inputs_sha256": "7aad70960e2a7ab2f6f7acb212e70318c983191e33ce2c1811ac159f36416bf1"
+  },
+  "protocol": "166 matched prompts per public endpoint, run concurrently, one outstanding request per endpoint. Seed 42, temperature 0, thinking disabled. Exact labels with case, boundary whitespace, periods and asterisks normalized. 80 finding prompts balanced across four targets with normal-indexed negatives, 24 effusion laterality prompts balanced by indexed side. 10 unique rendered images against DICOM Modality tag. Public software fixtures, possible shared anatomy; modality identification measures a technical task. 12 distinct findings-only prompts generated impressions; completion and latency only, no clinician grading. Latency includes network and existing proxies. CMMD: one mammogram per participant, 20 CC and 20 MLO, DICOM ViewCodeSequence as reference, windowed, JPEG long edge 960. No disease classification or full-study interpretation was scored.",
+  "cache_headers": {
+    "MISS": 328,
+    "HIT": 4
+  },
+  "Mammogram projection": {
+    "paired_cases": 40,
+    "bf16": {
+      "correct": 27,
+      "completed": 40,
+      "median_http_seconds": 3.402,
+      "by_view": {
+        "cc": 7,
+        "mlo": 20
+      }
+    },
+    "nvfp4": {
+      "correct": 26,
+      "completed": 40,
+      "median_http_seconds": 3.178,
+      "by_view": {
+        "cc": 7,
+        "mlo": 19
+      }
+    },
+    "nvfp4_wins": 3,
+    "nvfp4_losses": 4
+  },
+  "scored_cases": 154,
+  "bf16_correct": 139,
+  "nvfp4_correct": 138,
+  "encountered_errors": [
+    "Both builds classified the palette ultrasound fixture and small MR fixture as DX.",
+    "Both builds called 13 of 20 CC mammograms MLO."
+  ]
+}
